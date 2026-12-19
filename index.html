@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سي بلس C PLUS TV — الخبر كما هو… لحظة بلحظة</title>
+<meta name="claude:search" content="Arabic news website for a TV channel with a breaking news ticker, a featured stories slider, news cards by category, an article reader with sharing, and a search assistant. Dark theme with yellow and navy brand colours, mobile friendly and installable as an app.">
+<meta name="description" content="قناة Cplus TV — أخبار عراقية وعربية ودولية، تغطيات ميدانية ومهرجانات، لحظة بلحظة.">
+<meta name="theme-color" content="#010159">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="C PLUS TV">
+<meta property="og:title" content="سي بلس C PLUS TV — الخبر كما هو… لحظة بلحظة">
+<meta property="og:description" content="أخبار عراقية وعربية ودولية، تغطيات ميدانية ومهرجانات، لحظة بلحظة.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="assets/fonts/Cairo.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div id="splash"><div><img class="mark" src="assets/img/logo.png" alt=""><div class="nm">C PLUS <b>TV</b></div><div class="bar"><i></i></div></div></div>
+<div id="readbar"></div>
+
+<header class="top">
+  <div class="wrap hdr">
+    <a class="brand" href="./" aria-label="الرئيسية"><img src="assets/img/logo.png" alt="شعار"><span class="t"><span id="brandEn">C PLUS <b>TV</b></span><small id="brandTag"></small></span></a>
+    <nav class="cats" id="cats" aria-label="الأقسام"></nav>
+    <div class="tools">
+      <label class="search"><span class="sr">بحث</span><input id="q" type="search" placeholder="ابحث في الأخبار…" autocomplete="off"></label>
+      <button class="live-btn" id="liveBtn" aria-label="البث المباشر"><i></i>مباشر</button>
+      <button class="ibtn" id="themeBtn" aria-label="تبديل الوضع">🌙</button>
+      <button class="install-btn" id="installBtn">📲 <span>ثبّت التطبيق</span></button>
+    </div>
+  </div>
+  <div class="ticker" id="ticker" hidden><div class="lbl"><i></i>عاجل</div><div class="track"><div class="run" id="tickRun"></div></div></div>
+</header>
+
+<main class="wrap">
+  <a class="onair" id="onair" href="?live" hidden><span class="dot"></span><b>نحن على الهواء الآن</b><span id="onairT"></span><span class="go">▶ شاهد البث</span></a>
+  <section class="hero" id="hero">
+    <div class="slider sk" id="slider" aria-roledescription="carousel"></div>
+    <div class="sl-list" id="slList"></div>
+  </section>
+  <div class="sec-h"><h3 id="secTitle">آخر الأخبار</h3><span class="count" id="count"></span></div>
+  <div class="grid" id="grid">
+    <div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div>
+  </div>
+  <div class="more"><button class="btn" id="moreBtn" hidden>تحميل المزيد</button></div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="./"><img src="assets/img/logo.png" alt=""><span class="t">C PLUS <b>TV</b></span></a><p id="about"></p></div>
+    <div><h5>الأقسام</h5><div class="links" id="footCats"></div></div>
+    <div><h5>تابعونا</h5><div class="social" id="social"></div><p id="mail"></p></div>
+  </div>
+  <div class="wrap copy">© <span id="yr"></span> <span id="copyName">C PLUS TV</span> — جميع الحقوق محفوظة</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><article class="article" id="article"></article></div>
+<div class="modal" id="liveModal" role="dialog" aria-modal="true" aria-label="البث المباشر"><section class="article live">
+  <button class="x" id="liveX" aria-label="إغلاق">✕</button>
+  <div class="media" id="livePlayer"></div>
+  <div class="ab"><div class="lhead"><span class="lbadge" id="lBadge">● مباشر</span><h1 id="lTitle">البث المباشر</h1></div><p class="sum" id="lNote"></p>
+  <h3 class="sch-h">📅 جدول البرامج</h3><div class="sched" id="sched"></div>
+  <div class="share"><button id="liveCopy">🔗 نسخ رابط البث</button></div></div>
+</section></div>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<a class="fab-wa" id="fabWa" href="#" target="_blank" rel="noopener" aria-label="واتساب" hidden><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.9-1.8-6 0-5.9 4.9-10.7 11-10.7S27 9.6 27 15.6 22.1 26.4 16 26.4zm6-8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<button class="fab-top" id="fabTop" aria-label="للأعلى">↑</button>
+
+<button class="fab-ai" id="fabAi" aria-label="المساعد"><span class="av">🤖</span><span class="lbl" id="aiLbl">المساعد</span></button>
+<section class="chat" id="chat" aria-label="المساعد">
+  <div class="ch"><span class="av">🤖</span><div><b id="aiName">مساعد سي بلس</b><small>مساعد بحث في أخبار الموقع</small></div><button id="aiClose" aria-label="إغلاق">✕</button></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="aiChips"></div>
+  <form id="aiForm"><input id="aiIn" placeholder="اسأل عن خبر، قسم، فيديو…" autocomplete="off"><button aria-label="إرسال">➤</button></form>
+</section>
+
+<div class="ibar" id="ibar"><img src="assets/img/icon-192.png" alt=""><div><b>ثبّت تطبيق C PLUS TV</b>أخبار لحظة بلحظة على شاشتك الرئيسية</div><button class="btn pri" id="ibarGo">تثبيت</button><button class="x" id="ibarX" aria-label="إغلاق">✕</button></div>
+<div class="sheet" id="iosSheet"><div class="in"><h3>📲 تثبيت التطبيق على الآيفون</h3><ol><li>افتح الموقع في <b>Safari</b>.</li><li>اضغط زر المشاركة <b>⬆︎</b> في الأسفل.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>«إضافة»</b>.</li></ol><button class="btn pri" id="iosOk" style="width:100%">فهمت</button></div></div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/live.js"></script>
+</body>
+</html>

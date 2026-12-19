@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الإدارة — C PLUS TV</title>
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="adm">
+
+<!-- login / setup -->
+<section id="gate" class="gate">
+  <div class="gbox">
+    <img src="assets/img/logo.png" alt="" class="glogo">
+    <h1>لوحة إدارة <span class="en">C PLUS <b>TV</b></span></h1>
+    <div id="stepPw">
+      <p class="hint" id="pwHint">اكتب كلمة سر الإدارة.</p>
+      <input type="password" id="pw" placeholder="كلمة السر" autocomplete="current-password">
+      <input type="password" id="pw2" placeholder="أعد كتابة كلمة السر" autocomplete="new-password" hidden>
+      <button class="btn pri wide" id="pwGo">دخول</button>
+      <p class="err" id="pwErr"></p>
+    </div>
+    <div id="stepGh" hidden>
+      <p class="hint">اربط اللوحة بمستودع GitHub لحفظ التعديلات.</p>
+      <div class="row2"><input id="ghOwner" placeholder="اسم الحساب" dir="ltr"><input id="ghRepo" placeholder="اسم المستودع" dir="ltr"></div>
+      <input type="password" id="ghToken" placeholder="Fine-grained token  (github_pat_…)" dir="ltr" autocomplete="off">
+      <label class="chk"><input type="checkbox" id="remember"> تذكّرني على هذا الجهاز (يُحفظ مشفّراً بكلمة السر)</label>
+      <button class="btn pri wide" id="ghGo">ربط ومتابعة</button>
+      <p class="err" id="ghErr"></p>
+      <details class="howto"><summary>❓ كيف أنشئ التوكن؟ (دقيقتان)</summary>
+        <ol>
+          <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+          <li><b>Token name:</b> اكتب مثلاً <code>cplus-admin</code> — و<b>Expiration:</b> مدة تناسبك (مثلاً 90 يوماً).</li>
+          <li><b>Repository access:</b> اختر <b>Only select repositories</b> ثم اختر مستودع الموقع فقط.</li>
+          <li><b>Permissions → Repository permissions → Contents:</b> اختر <b>Read and write</b> (ولا شيء غيرها).</li>
+          <li>اضغط <b>Generate token</b> وانسخه والصقه هنا. لا تشاركه مع أحد ولا تضعه داخل أي ملف.</li>
+        </ol></details>
+    </div>
+  </div>
+</section>
+
+<!-- app -->
+<div id="app" hidden>
+  <aside class="side">
+    <div class="sbrand"><img src="assets/img/logo.png" alt=""><b>لوحة الإدارة</b></div>
+    <nav id="nav">
+      <button data-v="dash" class="on">📊 الإحصاءات</button>
+      <button data-v="list">📰 الأخبار</button>
+      <button data-v="edit">➕ خبر جديد</button>
+      <button data-v="cats">🗂 الأقسام</button>
+      <button data-v="media">🖼 الوسائط</button>
+      <button data-v="live">📡 البث المباشر</button>
+      <button data-v="settings">⚙️ الإعدادات</button>
+    </nav>
+    <div class="sfoot"><a href="./" target="_blank" class="btn wide">🌐 فتح الموقع</a><button class="btn wide" id="logout">🚪 خروج</button></div>
+  </aside>
+  <main class="main">
+    <div class="topline"><button class="ibtn" id="menuBtn" aria-label="القائمة">☰</button><h2 id="vTitle">الإحصاءات</h2><span class="sync" id="sync"></span></div>
+
+    <section class="view on" id="v-dash">
+      <div class="stats" id="stats"></div>
+      <div class="panel"><h3>آخر الأخبار</h3><div id="recent"></div></div>
+    </section>
+
+    <section class="view" id="v-list">
+      <div class="bar"><input id="lq" placeholder="🔍 بحث في الأخبار…"><select id="lcat"></select></div>
+      <div id="list" class="nlist"></div>
+    </section>
+
+    <section class="view" id="v-edit">
+      <form id="ef" class="panel">
+        <div class="types" id="etype"><button type="button" data-t="text">📝 نص</button><button type="button" data-t="image">🖼 صور</button><button type="button" data-t="video">🎬 فيديو</button></div>
+        <label>العنوان<input id="eTitle" required maxlength="200"></label>
+        <label>الملخص<textarea id="eSum" rows="2" maxlength="400"></textarea></label>
+        <label>نص الخبر<textarea id="eBody" rows="9"></textarea></label>
+        <div class="row3">
+          <label>القسم<div class="rowi"><select id="eCat"></select><button type="button" class="btn sm" id="eNewCat">➕ قسم جديد</button></div></label>
+          <label>الكاتب<input id="eAuthor"></label>
+          <label>التاريخ<input type="datetime-local" id="eDate"></label>
+        </div>
+        <div class="row2 flags"><label class="chk"><input type="checkbox" id="eBreak"> 🔴 عاجل</label><label class="chk"><input type="checkbox" id="eFeat"> ⭐ رئيسي (في السلايدر)</label></div>
+        <div id="eImgBox">
+          <div class="drop" id="drop">📤 اسحب الصور هنا أو <b>اضغط للاختيار</b><small>تُضغط تلقائياً إلى WebP بعرض حتى 1920px — الصورة الأولى هي الغلاف</small><input type="file" id="eFiles" accept="image/*" multiple hidden></div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+        <div id="eVidBox" hidden>
+          <label>رابط الفيديو (YouTube / Shorts / Vimeo / Facebook / TikTok)<input id="eVideo" dir="ltr" placeholder="https://…"></label>
+          <div class="or">— أو —</div>
+          <div class="drop" id="vdrop">🎬 ارفع ملف فيديو mp4 (حتى 25MB)<input type="file" id="eVFile" accept="video/mp4,video/webm" hidden></div>
+          <div id="vprev" class="vprev"></div>
+        </div>
+        <div class="prog" id="eProg" hidden><i></i><span></span></div>
+        <div class="actions"><button class="btn pri" id="eSave">💾 نشر الخبر</button><button type="button" class="btn" id="eCancel">إلغاء</button></div>
+      </form>
+    </section>
+
+    <section class="view" id="v-cats">
+      <div class="panel"><div class="rowi"><input id="newCat" placeholder="اسم قسم جديد"><button class="btn pri" id="addCat">➕ إضافة</button></div><div id="catList" class="clist"></div></div>
+    </section>
+
+    <section class="view" id="v-media">
+      <div class="panel"><div class="bar"><span id="mInfo" class="hint"></span><button class="btn sm" id="mReload">↻ تحديث</button></div><div id="mGrid" class="mgrid"></div></div>
+    </section>
+
+    <section class="view" id="v-live">
+      <form id="lf" class="panel">
+        <label class="chk big"><input type="checkbox" id="lOn"> 🔴 البث المباشر يعمل الآن <small class="hint">(يظهر شريط «نحن على الهواء» ويصير زر «مباشر» أحمر)</small></label>
+        <div class="row2"><label>عنوان البث<input id="lTitle"></label><label>وصف قصير<input id="lNote"></label></div>
+        <label>رابط البث<input id="lUrl" dir="ltr" placeholder="رابط يوتيوب لايف / فيسبوك لايف / Twitch / Kick / رابط m3u8"></label>
+        <p class="hint">💡 يوتيوب: ضع رابط القناة <code dir="ltr">youtube.com/channel/UC…</code> فيعرض البث الحالي تلقائياً كل مرة، أو رابط بث محدد. ويدعم روابط HLS (m3u8) من أي خادم بث.</p>
+        <div id="lPrev" class="vprev"></div>
+        <h4>📅 جدول البرامج</h4>
+        <div id="lSched" class="clist"></div>
+        <button type="button" class="btn sm" id="lAdd">➕ إضافة برنامج</button>
+        <div class="actions"><button class="btn pri" id="lSave">💾 حفظ البث المباشر</button></div>
+      </form>
+    </section>
+
+    <section class="view" id="v-settings">
+      <form id="sf" class="panel">
+        <div class="row2"><label>الاسم بالعربي<input id="sName"></label><label>الاسم بالإنجليزي<input id="sNameEn" dir="ltr"></label></div>
+        <label>الشعار النصي<input id="sTag"></label>
+        <label>نبذة<textarea id="sAbout" rows="2"></textarea></label>
+        <div class="row3"><label>اللون الرئيسي<input type="color" id="sColor"></label><label>اللون الثاني<input type="color" id="sColor2"></label><label>البريد<input id="sEmail" dir="ltr"></label></div>
+        <label>نصوص شريط العاجل الثابتة (سطر لكل نص)<textarea id="sTicker" rows="3"></textarea></label>
+        <h4>روابط التواصل</h4>
+        <div class="row2"><label>واتساب (صيغة دولية)<input id="sWa" dir="ltr" placeholder="+9647…"></label><label>فيسبوك<input id="sFb" dir="ltr"></label></div>
+        <div class="row2"><label>إنستغرام<input id="sIg" dir="ltr"></label><label>يوتيوب<input id="sYt" dir="ltr"></label></div>
+        <div class="row3"><label>تيك توك<input id="sTt" dir="ltr"></label><label>X<input id="sX" dir="ltr"></label><label>تيليغرام<input id="sTg" dir="ltr"></label></div>
+        <h4>أيقونة الشعار</h4>
+        <div class="rowi"><img id="sLogoPrev" class="lprev" alt=""><input type="file" id="sLogo" accept="image/png,image/svg+xml,image/webp"></div>
+        <div class="actions"><button class="btn pri" id="sSave">💾 حفظ الإعدادات</button><button type="button" class="btn" id="backup">⬇ نسخة احتياطية JSON</button></div>
+      </form>
+      <form id="pf" class="panel"><h3>🔐 تغيير كلمة سر الإدارة</h3><div class="row3"><input type="password" id="pOld" placeholder="الحالية"><input type="password" id="pNew" placeholder="الجديدة (8 أحرف على الأقل)"><input type="password" id="pNew2" placeholder="تأكيد الجديدة"></div><button class="btn pri" id="pSave">تغيير</button></form>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
