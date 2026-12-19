@@ -51,23 +51,6 @@
   "createdAt": "2026-12-17T03:11:00+03:00"
  },
  {
-  "id": "n1004",
-  "type": "image",
-  "title": "خبر تجريبي: خبر فني",
-  "summary": "ملخص تجريبي لخبر فني.",
-  "body": "نص تجريبي.",
-  "category": "فن",
-  "author": "فريق Cplus",
-  "image": "media/images/sample-5.webp",
-  "images": [
-   "media/images/sample-5.webp"
-  ],
-  "video": "",
-  "breaking": true,
-  "featured": false,
-  "createdAt": "2026-12-16T22:20:00+03:00"
- },
- {
   "id": "n1005",
   "type": "text",
   "title": "خبر تجريبي: خبر عربي",
