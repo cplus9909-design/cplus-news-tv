@@ -51,23 +51,6 @@
   "createdAt": "2026-12-17T03:11:00+03:00"
  },
  {
-  "id": "n1006",
-  "type": "image",
-  "title": "خبر تجريبي: خبر دولي",
-  "summary": "ملخص تجريبي لخبر دولي.",
-  "body": "نص تجريبي.",
-  "category": "دولي",
-  "author": "فريق Cplus",
-  "image": "media/images/sample-7.webp",
-  "images": [
-   "media/images/sample-7.webp"
-  ],
-  "video": "",
-  "breaking": false,
-  "featured": false,
-  "createdAt": "2026-12-16T19:06:00+03:00"
- },
- {
   "id": "n1007",
   "type": "image",
   "title": "خبر تجريبي: تقرير مصور",
