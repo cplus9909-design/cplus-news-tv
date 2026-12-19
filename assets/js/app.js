@@ -225,3 +225,16 @@
     setInterval(() => $$('.card .meta span:first-child').forEach(() => {}), 60000);
   })();
 })();
+
+/* posts of any size (1:1, 4:5, 9:16, 16:9…): if an image's shape differs from its frame, show it whole over a blurred copy instead of cropping */
+(() => {
+  const FRAMES = '.card .ph, .slide, .article .media, .sl-item';
+  const apply = (img) => { const box = img.parentElement; if (!box || !box.matches || !box.matches(FRAMES) || !img.naturalWidth) return;
+    const ir = img.naturalWidth / img.naturalHeight, isArticle = box.matches('.article .media');
+    if (isArticle) { box.classList.add('fitimg'); box.style.setProperty('--ar', ir); return; }
+    const br = box.clientWidth / Math.max(1, box.clientHeight); if (Math.abs(Math.log(ir / br)) > 0.18) { box.classList.add('poster'); box.style.setProperty('--bg', `url("${img.currentSrc || img.src}")`); } };
+  document.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') apply(e.target); }, true);
+  const scan = () => document.querySelectorAll(FRAMES.split(',').map(f => f.trim() + ' > img').join(',')).forEach(img => img.complete && apply(img));
+  new MutationObserver(() => requestAnimationFrame(scan)).observe(document.body, { childList: true, subtree: true }); scan();
+})();
+
