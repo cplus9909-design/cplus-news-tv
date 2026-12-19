@@ -51,23 +51,6 @@
   "createdAt": "2026-12-17T03:11:00+03:00"
  },
  {
-  "id": "n1003",
-  "type": "video",
-  "title": "خبر تجريبي: فيديو رياضي",
-  "summary": "مثال على خبر فيديو برابط يوتيوب.",
-  "body": "نص تجريبي لخبر فيديو.",
-  "category": "رياضة",
-  "author": "فريق Cplus",
-  "image": "media/images/sample-4.webp",
-  "images": [
-   "media/images/sample-4.webp"
-  ],
-  "video": "media/videos/sample.mp4",
-  "breaking": false,
-  "featured": true,
-  "createdAt": "2026-12-16T23:57:00+03:00"
- },
- {
   "id": "n1004",
   "type": "image",
   "title": "خبر تجريبي: خبر فني",
