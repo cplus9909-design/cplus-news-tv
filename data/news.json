@@ -51,23 +51,6 @@
   "createdAt": "2026-12-17T03:11:00+03:00"
  },
  {
-  "id": "n1002",
-  "type": "image",
-  "title": "خبر تجريبي: عنوان خبر اقتصادي",
-  "summary": "ملخص تجريبي لخبر اقتصادي.",
-  "body": "نص تجريبي.",
-  "category": "اقتصاد",
-  "author": "فريق Cplus",
-  "image": "media/images/sample-3.webp",
-  "images": [
-   "media/images/sample-3.webp"
-  ],
-  "video": "",
-  "breaking": false,
-  "featured": true,
-  "createdAt": "2026-12-17T01:34:00+03:00"
- },
- {
   "id": "n1003",
   "type": "video",
   "title": "خبر تجريبي: فيديو رياضي",
