@@ -1,5 +1,5 @@
 /* C PLUS TV service worker: pages & data network-first, static files cache-first, offline fallback */
-const V = 'cplus-v2', CORE = ['./', 'index.html', 'assets/css/style.css', 'assets/js/app.js', 'assets/js/live.js', 'assets/img/logo.png', 'assets/img/icon-192.png', 'manifest.json', 'data/site.json', 'data/news.json'];
+const V = 'cplus-v3', CORE = ['./', 'index.html', 'assets/css/style.css', 'assets/js/app.js', 'assets/js/live.js', 'assets/img/logo.png', 'assets/img/icon-192.png', 'manifest.json', 'data/site.json', 'data/news.json'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
