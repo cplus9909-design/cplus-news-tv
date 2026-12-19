@@ -49,24 +49,5 @@
   "breaking": false,
   "featured": true,
   "createdAt": "2026-12-17T03:11:00+03:00"
- },
- {
-  "id": "n1007",
-  "type": "image",
-  "title": "خبر تجريبي: تقرير مصور",
-  "summary": "ملخص تجريبي لتقرير مصور بعدة صور.",
-  "body": "نص تجريبي.",
-  "category": "محلي",
-  "author": "فريق Cplus",
-  "image": "media/images/sample-8.webp",
-  "images": [
-   "media/images/sample-8.webp",
-   "media/images/sample-1.webp",
-   "media/images/sample-2.webp"
-  ],
-  "video": "",
-  "breaking": false,
-  "featured": false,
-  "createdAt": "2026-12-16T17:29:00+03:00"
  }
 ]
