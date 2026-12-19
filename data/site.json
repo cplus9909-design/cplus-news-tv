@@ -1,0 +1,62 @@
+{
+ "name": "سي بلس",
+ "nameEn": "C PLUS TV",
+ "tagline": "الخبر كما هو… لحظة بلحظة",
+ "about": "قناة Cplus TV — منصة إخبارية عراقية تنقل الخبر والتغطيات الميدانية والمهرجانات بصدق وسرعة.",
+ "color": "#FFD014",
+ "color2": "#010159",
+ "categories": [
+  "محلي",
+  "عربي",
+  "دولي",
+  "اقتصاد",
+  "رياضة",
+  "فن",
+  "مهرجانات"
+ ],
+ "ticker": [
+  "تابعوا تغطيات Cplus TV على مدار الساعة"
+ ],
+ "whatsapp": "",
+ "email": "",
+ "social": {
+  "facebook": "",
+  "instagram": "https://instagram.com/cplustv",
+  "youtube": "",
+  "tiktok": "https://tiktok.com/@cplustv",
+  "x": "",
+  "telegram": ""
+ },
+ "github": {
+  "owner": "cplus9909-design",
+  "repo": "cplus-news-tv"
+ },
+ "live": {
+  "on": false,
+  "title": "البث المباشر — Cplus TV",
+  "url": "",
+  "note": "تابعوا بث قناة Cplus TV المباشر",
+  "schedule": [
+   {
+    "day": "يومياً",
+    "time": "09:00",
+    "title": "نشرة الصباح"
+   },
+   {
+    "day": "يومياً",
+    "time": "14:00",
+    "title": "نشرة الظهيرة"
+   },
+   {
+    "day": "يومياً",
+    "time": "21:00",
+    "title": "النشرة المسائية"
+   },
+   {
+    "day": "الخميس",
+    "time": "22:00",
+    "title": "برنامج أسبوعي (مثال)"
+   }
+  ]
+ }
+}

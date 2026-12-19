@@ -1,0 +1,140 @@
+[
+ {
+  "id": "n1000",
+  "type": "image",
+  "title": "مهرجان المستنصرية السياحي الأول للتذوق",
+  "summary": "نقابة السياحيين العراقيين وكلية العلوم السياحية تنظمان المهرجان تحت شعار «المستنصرية.. نحو واجهة ثقافية وسياحية».",
+  "body": "أقيم في رحاب الجامعة المستنصرية مهرجان المستنصرية السياحي الأول للتذوق، بتنظيم نقابة السياحيين العراقيين بالتعاون مع كلية العلوم السياحية، تحت شعار «المستنصرية.. نحو واجهة ثقافية وسياحية».\n\nوشهد المهرجان أجنحة للأطباق العراقية والتراث، ولقاءات مع المشاركين والضيوف.",
+  "category": "مهرجانات",
+  "author": "فريق Cplus",
+  "image": "media/images/sample-1.webp",
+  "images": [
+   "media/images/sample-1.webp"
+  ],
+  "video": "",
+  "breaking": true,
+  "featured": true,
+  "createdAt": "2026-12-17T04:48:00+03:00"
+ },
+ {
+  "id": "n1001",
+  "type": "text",
+  "title": "خبر تجريبي: عنوان خبر محلي يظهر هنا",
+  "summary": "هذا ملخص تجريبي للخبر يظهر في البطاقة — احذفه من لوحة الإدارة وأضف أخبارك.",
+  "body": "نص الخبر التجريبي. يمكنك حذف كل الأخبار التجريبية من لوحة الإدارة.",
+  "category": "محلي",
+  "author": "فريق Cplus",
+  "image": "media/images/sample-2.webp",
+  "images": [
+   "media/images/sample-2.webp"
+  ],
+  "video": "",
+  "breaking": false,
+  "featured": true,
+  "createdAt": "2026-12-17T03:11:00+03:00"
+ },
+ {
+  "id": "n1002",
+  "type": "image",
+  "title": "خبر تجريبي: عنوان خبر اقتصادي",
+  "summary": "ملخص تجريبي لخبر اقتصادي.",
+  "body": "نص تجريبي.",
+  "category": "اقتصاد",
+  "author": "فريق Cplus",
+  "image": "media/images/sample-3.webp",
+  "images": [
+   "media/images/sample-3.webp"
+  ],
+  "video": "",
+  "breaking": false,
+  "featured": true,
+  "createdAt": "2026-12-17T01:34:00+03:00"
+ },
+ {
+  "id": "n1003",
+  "type": "video",
+  "title": "خبر تجريبي: فيديو رياضي",
+  "summary": "مثال على خبر فيديو برابط يوتيوب.",
+  "body": "نص تجريبي لخبر فيديو.",
+  "category": "رياضة",
+  "author": "فريق Cplus",
+  "image": "media/images/sample-4.webp",
+  "images": [
+   "media/images/sample-4.webp"
+  ],
+  "video": "media/videos/sample.mp4",
+  "breaking": false,
+  "featured": true,
+  "createdAt": "2026-12-16T23:57:00+03:00"
+ },
+ {
+  "id": "n1004",
+  "type": "image",
+  "title": "خبر تجريبي: خبر فني",
+  "summary": "ملخص تجريبي لخبر فني.",
+  "body": "نص تجريبي.",
+  "category": "فن",
+  "author": "فريق Cplus",
+  "image": "media/images/sample-5.webp",
+  "images": [
+   "media/images/sample-5.webp"
+  ],
+  "video": "",
+  "breaking": true,
+  "featured": false,
+  "createdAt": "2026-12-16T22:20:00+03:00"
+ },
+ {
+  "id": "n1005",
+  "type": "text",
+  "title": "خبر تجريبي: خبر عربي",
+  "summary": "ملخص تجريبي لخبر عربي.",
+  "body": "نص تجريبي.",
+  "category": "عربي",
+  "author": "فريق Cplus",
+  "image": "media/images/sample-6.webp",
+  "images": [
+   "media/images/sample-6.webp"
+  ],
+  "video": "",
+  "breaking": false,
+  "featured": false,
+  "createdAt": "2026-12-16T20:43:00+03:00"
+ },
+ {
+  "id": "n1006",
+  "type": "image",
+  "title": "خبر تجريبي: خبر دولي",
+  "summary": "ملخص تجريبي لخبر دولي.",
+  "body": "نص تجريبي.",
+  "category": "دولي",
+  "author": "فريق Cplus",
+  "image": "media/images/sample-7.webp",
+  "images": [
+   "media/images/sample-7.webp"
+  ],
+  "video": "",
+  "breaking": false,
+  "featured": false,
+  "createdAt": "2026-12-16T19:06:00+03:00"
+ },
+ {
+  "id": "n1007",
+  "type": "image",
+  "title": "خبر تجريبي: تقرير مصور",
+  "summary": "ملخص تجريبي لتقرير مصور بعدة صور.",
+  "body": "نص تجريبي.",
+  "category": "محلي",
+  "author": "فريق Cplus",
+  "image": "media/images/sample-8.webp",
+  "images": [
+   "media/images/sample-8.webp",
+   "media/images/sample-1.webp",
+   "media/images/sample-2.webp"
+  ],
+  "video": "",
+  "breaking": false,
+  "featured": false,
+  "createdAt": "2026-12-16T17:29:00+03:00"
+ }
+]
