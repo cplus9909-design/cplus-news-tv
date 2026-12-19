@@ -17,13 +17,13 @@
  "ticker": [
   "تابعوا تغطيات Cplus TV على مدار الساعة"
  ],
- "whatsapp": "",
+ "whatsapp": "9647770211173",
  "email": "",
  "social": {
-  "facebook": "",
-  "instagram": "https://instagram.com/cplustv",
-  "youtube": "",
-  "tiktok": "https://tiktok.com/@cplustv",
+  "facebook": "https://www.facebook.com/cplustv1",
+  "instagram": "https://www.instagram.com/cplus_tv/",
+  "youtube": "https://www.youtube.com/@cplus_tv",
+  "tiktok": "https://www.tiktok.com/@cplus_tv",
   "x": "",
   "telegram": ""
  },
@@ -32,10 +32,10 @@
   "repo": "cplus-news-tv"
  },
  "live": {
-  "on": true,
-  "title": "#من_قلب_الحديث| تغطية خاصة لمهرجان فريق أساطير الجمال | دورة حورية بغداد",
+  "on": false,
+  "title": "البث المباشر — Cplus TV",
+  "url": "",
   "note": "تابعوا بث قناة Cplus TV المباشر",
-  "url": "https://www.youtube.com/watch?v=MSH4rjBeELs&t=47s",
   "schedule": [
    {
     "day": "يومياً",
